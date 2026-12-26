@@ -1,0 +1,73 @@
+/* AuDioPrism site: one dark look, the logo's violet-to-cyan light. No web fonts, no scripts, no requests elsewhere:
+   the page keeps the same promise as the extension. */
+:root {
+  color-scheme: dark;
+  --bg: #07060b;
+  --panel: #120f1c;
+  --line: #2a2340;
+  --text: #ece9f5;
+  --muted: #a9a2c0;
+  --violet: #b26bff;
+  --cyan: #3fd8ff;
+  --ink: #07060b;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 17px/1.6 var(--sans);
+  padding-inline: 16px;
+}
+.wrap { max-width: 920px; margin-inline: auto; }
+a { color: var(--cyan); text-underline-offset: 3px; }
+a:focus-visible, .btn:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+
+header.top {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding-block: 18px; border-bottom: 1px solid var(--line);
+}
+.brand { font-weight: 800; letter-spacing: .01em; text-decoration: none; color: var(--text); font-size: 1.1rem; }
+.brand span { background: linear-gradient(90deg, var(--violet), var(--cyan)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+nav { display: flex; gap: 18px; flex-wrap: wrap; font-size: .95rem; }
+nav a { color: var(--muted); text-decoration: none; }
+nav a[aria-current="page"], nav a:hover { color: var(--text); }
+
+.hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px; align-items: center; padding-block: 40px 24px; }
+.hero h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; margin: 0 0 14px; text-wrap: balance; }
+.hero p.lead { color: var(--muted); font-size: 1.1rem; margin: 0 0 22px; max-width: 34ch; }
+.hero img { width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); }
+.cta { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn {
+  display: inline-block; padding: 12px 18px; border-radius: 10px; font-weight: 700; text-decoration: none;
+  border: 1px solid var(--line); color: var(--text); background: var(--panel);
+}
+.btn.primary { background: linear-gradient(90deg, var(--violet), var(--cyan)); color: var(--ink); border: 0; }
+.btn[aria-disabled="true"] { opacity: .55; cursor: default; }
+
+section { padding-block: 28px; border-top: 1px solid var(--line); }
+section h2 { font-size: 1.35rem; margin: 0 0 14px; }
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px; list-style: none; padding: 0; margin: 0; }
+.features li { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.features b { display: block; margin-bottom: 4px; }
+.shot { margin: 0; }
+.shot img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
+.shot figcaption { color: var(--muted); font-size: .9rem; margin-top: 8px; }
+ol, ul.plain { padding-left: 1.3em; }
+ol li, ul.plain li { margin-block: 6px; max-width: 65ch; }
+p { max-width: 65ch; }
+code { font-family: var(--mono); font-size: .92em; background: var(--panel); padding: 1px 6px; border-radius: 6px; border: 1px solid var(--line); }
+.note { color: var(--muted); font-size: .95rem; }
+.badge { display: inline-block; font: 600 .875rem/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--cyan);
+         border: 1px solid var(--line); border-radius: 999px; padding: 5px 9px; margin-bottom: 12px; }
+
+footer { border-top: 1px solid var(--line); padding-block: 24px 40px; color: var(--muted); font-size: .88rem; }
+footer p { max-width: none; margin: 6px 0; }
+
+@media (max-width: 720px) {
+  .hero { grid-template-columns: 1fr; padding-block: 28px 16px; }
+  .hero img { order: -1; }
+  header.top { flex-direction: column; align-items: flex-start; gap: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
